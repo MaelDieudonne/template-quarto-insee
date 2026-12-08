@@ -34,13 +34,17 @@ Version du 7 décembre 2026.
 
 - Le titre de niveau 1 est remonté dans les diapos de contenu, pour laisser moins de vide.
   - Dans `_extensions\insee-clair\ressoruces\css\Insee_Commun.scss` : `.level2 { h2 { margin-top: 6%; } }` est remplacé par `.level2 { h2 { margin-top: 0%; } }`.
-  - Cela ne permet plus d'insérer le titre du chapitre, ainsi que le logo de la DR au-dessus. C'est aussi redondant avec le style `{.rehausserContenuAvecTitre}` de `default.css`, mais plus simple à l'usage.
+  - Cela ne laisse plus de place au-dessus pour le titre du chapitre ou un logo (le titre n'est abaissé que sur les diapos comportant un logo). C'est aussi redondant avec le style `{.rehausserContenuAvecTitre}` de `default.css`, mais plus simple à l'usage.
+
+## Paramétrage
+
+Deux options dans l'en-tête de `index.qmd` (voir `Guide_utilisation.md`) :
+
+- `toc` : avec ou sans sommaire, diapos de chapitre et numérotation ;
+- `logo-insee` : logo Insee en bas (arrière-plan) ou en haut (ajouté dans les notebooks).
 
 # À faire
 
-- Faciliter le paramétrage
-  - Logos Insee en bas ou en haut
-  - Avec ou sans table des matières
 - Optimiser la présentation
   - Dans le sommaire, centrer verticalement les titres lorsque les chapitres sont ≤4
   - Permettre de régler la transparence des arrières-plans, diapo par diapo, lorsqu'ils interfèrent avec la lecture du texte

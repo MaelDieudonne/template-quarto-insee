@@ -5,7 +5,9 @@ author: "Auteur"
 date: today
 date-format: "DD/MM/YYYY"
 
-custom-toc: true
+# Options du template
+toc: true        # false : ni sommaire, ni diapos de chapitre, ni numérotation
+logo-insee: bas  # bas : dans l'arrière-plan ; haut : à ajouter dans les notebooks
 
 slide-tone: false
 chalkboard: false

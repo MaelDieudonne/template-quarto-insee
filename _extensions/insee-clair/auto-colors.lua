@@ -10,7 +10,12 @@ local color_palette = default_palette
 -- Backgrounds set via reveal's native data-background-image (full-bleed, reliable),
 -- exactly like the original slide-background.lua. Path hardcoded to inseefrlab to
 -- match title-slide-attributes and the footer logos.
-local bg_base = "_extensions/insee-clair/ressources/backgrounds/avec_logo/"
+local bg_root = "_extensions/insee-clair/ressources/backgrounds/"
+local logo_dirs = { bas = "avec_logo/", haut = "sans_logo/" }
+local bg_base = bg_root .. logo_dirs.bas -- modifie par l'option logo-insee
+
+-- toc: false => ni sommaire, ni diapos de chapitre, ni numerotation
+local with_toc = PANDOC_WRITER_OPTIONS.table_of_contents
 local titre_bg = {
   bleu   = "2_Intercalaire1.svg",
   violet = "2_Intercalaire2.svg",
@@ -102,7 +107,48 @@ function Meta(meta)
     color_palette = default_palette
   end
   
+  -- Position du logo Insee : "bas" (dans l'arriere-plan) ou "haut" (dans les notebooks)
+  local position = "bas"
+  if meta['logo-insee'] then
+    position = pandoc.utils.stringify(meta['logo-insee'])
+  end
+  if not logo_dirs[position] then
+    quarto.log.warning("logo-insee : valeur '" .. position .. "' inconnue (bas ou haut), 'bas' est utilise")
+    position = "bas"
+  end
+  bg_base = bg_root .. logo_dirs[position]
+
+  -- La diapo de titre n'est pas un header : son fond se regle dans les metadonnees
+  if meta['title-slide-attributes'] then
+    meta['title-slide-attributes']['data-background-image'] =
+      pandoc.MetaString(bg_base .. "1_Premiere-page.svg")
+  end
+
   return meta
+end
+
+-- Sans sommaire : retirer les diapos de chapitre (titre et contenu associe).
+-- La page finale et les titres {.unnumbered} sont conserves.
+local function remove_chapters(doc)
+  if with_toc then
+    return nil
+  end
+  local blocks = {}
+  local skipping = false
+  for _, block in ipairs(doc.blocks) do
+    if block.t == "Header" and block.level <= 2 then
+      skipping = block.level == 1
+        and block.identifier ~= "pageDeFin"
+        and not should_skip_header(block.classes)
+    elseif block.t == "HorizontalRule" then
+      skipping = false
+    end
+    if not skipping then
+      table.insert(blocks, block)
+    end
+  end
+  doc.blocks = blocks
+  return doc
 end
 
 -- Traitement des headers
@@ -218,11 +264,17 @@ function Header(el)
   -- attach the full-bleed background matching the slide's classes
   apply_background(el)
 
+  -- Sans chapitres, la numerotation n'a plus de sens
+  if not with_toc then
+    table.insert(el.classes, "unnumbered")
+  end
+
   return el
 end
 
--- Meta puis Header
+-- Meta, puis suppression des chapitres, puis Header
 return {
   {Meta = Meta},
+  {Pandoc = remove_chapters},
   {Header = Header}
 }

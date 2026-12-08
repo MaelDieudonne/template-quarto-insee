@@ -6,19 +6,46 @@ Pour obtenir un unique fichier en sortie, plus simple à transmettre, il faut sp
 
 # Options
 
-Pour **supprimer la table des matières** et les diapos initiales des chapitres, dans les présentations courtes :
+Les deux principales options se règlent dans l'en-tête de `index.qmd`, sans toucher à l'extension :
 
-- Supprimer les titres de niveau 1 (`#`)
-- Dans `index.qmd` ⇒ `custom-TOC = false`
-- Dans `_quarto.yml` ⇒ dans format, supprimer `default` et dé-commenter `slide-level: 2` et `number-sections: false`
-- Dans `_extensions\insee-clair\_extensino.yml` ⇒ `toc: false`
+```yaml
+toc: true        # true (défaut) ou false
+logo-insee: bas  # bas (défaut) ou haut
+```
 
-Pour **supprimer le logo Insee** en bas à gauche dans l'ensemble de la présentation :
+## Table des matières
 
-- Dans `_extensions\insee-clair\_extension.yml` ⇒ remplacer toutes les occurrences de `avec_` par `sans_`
-- Dans `_extensions\insee-clair\auto-colors.lua` ⇒ idem
+Avec `toc: false`, pour les présentations courtes, sont automatiquement supprimés :
 
-Pour **ajouter le logo de la DR** en haut (à droite des diapos de titre, à gauche des diapos de contenu) (utiliser du code html plutôt que quarto permet d'éviter que les logos ne s'affichent lors de l'édition des notebooks) :
+- le sommaire ;
+- les diapos de chapitre (titres de niveau 1) : il n'est pas nécessaire d'effacer les titres `#`, mais tout contenu placé entre un titre `#` et la diapo suivante est également masqué ;
+- la numérotation des diapos.
 
-- Dans les diapos de titre, ajouter : `:::{.logoTopRightTitre}<img src="_extensions/insee-clair/ressources/logos/insee/DR_AuRA.png" alt="Logo AuRA"/>:::`
-- Dans les diapos de contenu, ajouter : `:::{.logoTopLeftStandard} <img src="_extensions/insee-clair/ressources/logos/insee/DR_AuRA.png" alt="Logo AuRA"> :::`
+La page finale est conservée.
+
+## Logos
+
+- `logo-insee: bas` : le logo Insee figure en bas à gauche, dans l'arrière-plan des diapos de chapitre et de contenu.
+- `logo-insee: haut` : ces arrière-plans sont sans logo, et les logos s'ajoutent en haut, diapo par diapo, dans les notebooks.
+
+La diapo de titre et la page finale conservent leur logo dans les deux cas.
+
+Pour **ajouter un logo en haut** (utiliser du code html plutôt que quarto permet d'éviter que les logos ne s'affichent lors de l'édition des notebooks), copier sous le titre de la diapo :
+
+- Diapos de chapitre (logo à droite) :
+
+```markdown
+::: {.logoTopRightTitre}
+<img src="_extensions/insee-clair/ressources/logos/insee/DR_AuRA.png" alt="Logo Insee Auvergne-Rhône-Alpes">
+:::
+```
+
+- Diapos de contenu (logo à gauche, le titre est alors automatiquement abaissé) :
+
+```markdown
+::: {.logoTopLeftStandard}
+<img src="_extensions/insee-clair/ressources/logos/insee/DR_AuRA.png" alt="Logo Insee Auvergne-Rhône-Alpes">
+:::
+```
+
+Pour le logo de la direction générale, remplacer `DR_AuRA.png` par `DG_signature.png`.

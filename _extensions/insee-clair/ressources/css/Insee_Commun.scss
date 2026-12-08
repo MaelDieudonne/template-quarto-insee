@@ -335,6 +335,11 @@ h1:not(.title):not(:has(span)) {
   }
 }
 
+/* Diapo avec logo en haut : le titre redescend pour ne pas le chevaucher */
+.level2:has(.logoTopLeftStandard) h2 {
+  margin-top: 6%;
+}
+
 .logoTopLeftStandard {
   width: 15%;
   top: -9%;

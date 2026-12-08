@@ -10,8 +10,6 @@ project:
 
 format:
   insee-clair-revealjs: default
-    # slide-level: 2
-    # number-sections: false
 
 fig-cap-location: bottom
 
