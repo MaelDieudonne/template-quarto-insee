@@ -1,0 +1,31 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Quarto / R Markdown
+/.quarto/
+/_output/
+**/*.quarto_ipynb
+*_cache/
+*_files/
+
+# Données
+*.csv
+*.xls
+*.xlsx
+
+# Documents générés
+*.html
+*.pdf
+*.docx
+*.odt
+*.tex
+*.log
+*.sty
+
+# Système
+.DS_Store
+Thumbs.db

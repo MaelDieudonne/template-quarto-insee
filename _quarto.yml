@@ -1,26 +1,18 @@
 project:
   type: default
-  title: "Présentation quarto-Insee"
+  title: "Template Insee"
+  render:
+    - "index.qmd"
   output-dir: _output
   resources:
-    - "_extensions/"
-    - "css/"
-    - "data/"
-    - "img/"
-    - "videos/"
-    - "js/"
-    - "R/"
-    - "modulesCompl/"
-    - "*.html"
-    - "*_files/"
-  render:
-    - "*.qmd"
-    - "!R/data.qmd"
-    
+    - "figures/"
+  post-render: _extensions/insee-clair/remove-fonts.lua
+
 format:
   insee-clair-revealjs: default
-  insee-clair-odt: default
-  
+    # slide-level: 2
+    # number-sections: false
+
 fig-cap-location: bottom
 
 from: markdown+emoji
@@ -32,9 +24,3 @@ execute:
   message: false
   warning: false
   error: true
-
-revealjs-plugins:
-  - pointer
-  - confetti
-  - verticator
-  - multimodal
